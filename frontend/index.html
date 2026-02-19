@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>JWT Auth Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="auth-card">
+        <div class="card-header">
+          <h1>Secure Auth</h1>
+          <p class="subtitle">Simple JWT authentication demo</p>
+        </div>
+
+        <div class="tab-toggle">
+          <button id="loginTab" class="tab-button active">Login</button>
+          <button id="registerTab" class="tab-button">Register</button>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+
+        <form id="loginForm" class="form active">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="you@example.com"
+            />
+            <span class="error-text" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="••••••••"
+            />
+            <span class="error-text" id="loginPasswordError"></span>
+            <div class="password-toggle">
+              <input type="checkbox" id="loginPasswordToggle" />
+              <label for="loginPasswordToggle">Show password</label>
+            </div>
+          </div>
+
+          <button type="submit" id="loginBtn" class="primary-button">
+            Login
+          </button>
+        </form>
+
+        <form id="registerForm" class="form">
+          <div class="form-group">
+            <label for="registerUsername">Username</label>
+            <input
+              type="text"
+              id="registerUsername"
+              placeholder="yourusername"
+            />
+            <span class="error-text" id="registerUsernameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="you@example.com"
+            />
+            <span class="error-text" id="registerEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="At least 6 characters"
+            />
+            <span class="error-text" id="registerPasswordError"></span>
+            <div class="password-toggle">
+              <input type="checkbox" id="registerPasswordToggle" />
+              <label for="registerPasswordToggle">Show password</label>
+            </div>
+          </div>
+
+          <button type="submit" id="registerBtn" class="primary-button">
+            Create Account
+          </button>
+        </form>
+
+        <div id="profileSection" class="profile-section hidden">
+          <h2>Logged in</h2>
+          <p><strong>Username:</strong> <span id="profileUsername"></span></p>
+          <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+          <p><strong>User ID:</strong> <span id="profileId"></span></p>
+
+          <div class="token-wrapper">
+            <label for="tokenDisplay">JWT Token</label>
+            <textarea
+              id="tokenDisplay"
+              rows="3"
+              readonly
+            ></textarea>
+          </div>
+
+          <button id="logoutBtn" class="secondary-button">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
